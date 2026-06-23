@@ -1,0 +1,116 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = ActivityManager
+build_property.RootNamespace = ActivityManager
+build_property.ProjectDir = C:\Users\RUSOWENS\Documents\ActivityManager\ActivityManager\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\RUSOWENS\Documents\ActivityManager\ActivityManager
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Activities/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWN0aXZpdGllc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Activities/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWN0aXZpdGllc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Activities/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWN0aXZpdGllc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Category/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xDYXRlZ29yeVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Category/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xDYXRlZ29yeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Employee/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xFbXBsb3llZVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Employee/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xFbXBsb3llZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/ImoArea/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xJbW9BcmVhXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/ImoArea/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xJbW9BcmVhXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/ItemType/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xJdGVtVHlwZVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/ItemType/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xJdGVtVHlwZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Priority/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xQcmlvcml0eVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Priority/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xQcmlvcml0eVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Progress/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xQcm9ncmVzc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Lookups/Progress/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9va3Vwc1xQcm9ncmVzc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/RUSOWENS/Documents/ActivityManager/ActivityManager/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-0h503v47o5

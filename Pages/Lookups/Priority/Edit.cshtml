@@ -1,0 +1,26 @@
+@page "{id:int?}"
+@model ActivityManager.Pages.Lookups.Priority.EditModel
+@{
+    ViewData["Title"] = Model.Item.PriorityNumber == 0 ? "Create Priority" : "Edit Priority";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="post">
+    <input asp-for="Item.PriorityNumber" type="hidden" />
+    <div class="mb-3">
+        <label asp-for="Item.Description" class="form-label"></label>
+        <input asp-for="Item.Description" class="form-control" />
+        <span asp-validation-for="Item.Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" asp-for="IsActive" class="form-check-input" />
+        <label asp-for="Item.Active" class="form-check-label">Active</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-page="./Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

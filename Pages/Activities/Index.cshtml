@@ -1,0 +1,118 @@
+@page
+@model ActivityManager.Pages.Activities.IndexModel
+
+@{
+    ViewData["Title"] = "Activities";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Activities</h1>
+    <a class="btn btn-primary" asp-page="./Edit">Create New</a>
+</div>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text"
+               name="SearchTerm"
+               value="@Model.SearchTerm"
+               class="form-control"
+               placeholder="Search by title or description" />
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
+        
+<a class="btn btn-outline-danger" asp-page="./Index">
+            Reset
+        </a>
+
+    </div>
+</form>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Progress</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th>IMO Contact</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Activities)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Title</td>
+                <td>
+                    @(item.CategoryId.HasValue && Model.CategoryLookup.ContainsKey(item.CategoryId.Value)
+                        ? Model.CategoryLookup[item.CategoryId.Value]
+                        : "")
+                </td>
+                <td>
+                    @(item.ProgressId.HasValue && Model.ProgressLookup.ContainsKey(item.ProgressId.Value)
+                        ? Model.ProgressLookup[item.ProgressId.Value]
+                        : "")
+                </td>
+                <td>
+                    @(item.PriorityId.HasValue && Model.PriorityLookup.ContainsKey(item.PriorityId.Value)
+                        ? Model.PriorityLookup[item.PriorityId.Value]
+                        : "")
+                </td>
+                <td>@(item.DueDate?.ToShortDateString())</td>
+                <td>
+                    @(item.ImoContact.HasValue && Model.EmployeeLookup.ContainsKey(item.ImoContact.Value)
+                        ? Model.EmployeeLookup[item.ImoContact.Value]
+                        : "")
+                </td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" asp-page="./Details" asp-route-id="@item.Id">Details</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-page="./Edit" asp-route-id="@item.Id">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+
+            <!-- Previous -->
+            <li class="page-item @(Model.PageNumber == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-page="./Index"
+                   asp-route-PageNumber="@(Model.PageNumber - 1)"
+                   asp-route-SearchTerm="@Model.SearchTerm">
+                    Previous
+                </a>
+            </li>
+
+            <!-- Page numbers (windowed) -->
+            @for (int i = Math.Max(1, Model.PageNumber - 2);
+                 i <= Math.Min(Model.TotalPages, Model.PageNumber + 2); i++)
+            {
+                <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                    <a class="page-link"
+                       asp-page="./Index"
+                       asp-route-PageNumber="@i"
+                       asp-route-SearchTerm="@Model.SearchTerm">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <!-- Next -->
+            <li class="page-item @(Model.PageNumber == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link"
+                   asp-page="./Index"
+                   asp-route-PageNumber="@(Model.PageNumber + 1)"
+                   asp-route-SearchTerm="@Model.SearchTerm">
+                    Next
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}

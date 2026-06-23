@@ -1,0 +1,314 @@
+@page "{id:int?}"
+@model ActivityManager.Pages.Activities.EditModel
+
+@{
+    ViewData["Title"] = Model.Activity.Id == 0 ? "Create Activity" : "Edit Activity";
+
+    var initiallySelectedStakeholders = Model.SelectedStakeholderIds
+        .Select(id => new
+        {
+            id = id,
+            name = Model.EmployeeOptions.FirstOrDefault(e => e.Value == id.ToString())?.Text ?? id.ToString()
+        })
+        .ToList();
+
+    var initialTasks = Model.ExistingTasks
+        .Select(t => t.Task)
+        .ToList();
+
+    /* ✅ SAFE serialization */
+    var stakeholderJson = System.Text.Json.JsonSerializer.Serialize(initiallySelectedStakeholders);
+    var tasksJson = System.Text.Json.JsonSerializer.Serialize(initialTasks);
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="post">
+    <input asp-for="Activity.Id" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="Activity.Title" class="form-label"></label>
+        <input asp-for="Activity.Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Activity.Description" class="form-label"></label>
+        <textarea asp-for="Activity.Description" class="form-control" rows="4"></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="Activity_CategoryId" class="form-label">Category</label>
+            <select asp-for="Activity.CategoryId" class="form-select" asp-items="Model.CategoryOptions">
+                <option value="">-- Select Category --</option>
+            </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Activity.ProgressId" class="form-label">Progress</label>
+            <select asp-for="Activity.ProgressId" class="form-select" asp-items="Model.ProgressOptions">
+                <option value="">-- Select Progress --</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Activity.PriorityId" class="form-label">Priority</label>
+            <select asp-for="Activity.PriorityId" class="form-select" asp-items="Model.PriorityOptions">
+                <option value="">-- Select Priority --</option>
+            </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Activity.ItemType" class="form-label"></label>
+            <select asp-for="Activity.ItemType" class="form-select" asp-items="Model.ItemTypeOptions">
+                <option value="">-- Select Item Type --</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Activity.ImoArea" class="form-label"></label>
+            <select asp-for="Activity.ImoArea" class="form-select" asp-items="Model.ImoAreaOptions">
+                <option value="">-- Select IMO Area --</option>
+            </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Activity.ImoContact" class="form-label"></label>
+            <select asp-for="Activity.ImoContact" class="form-select" asp-items="Model.EmployeeOptions">
+                <option value="">-- Select IMO Contact --</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Activity.StartDate" class="form-label">Start Date</label>
+            <input asp-for="Activity.StartDate" type="date" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Activity.DueDate" class="form-label">Due Date</label>
+            <input asp-for="Activity.DueDate" type="date" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Activity.Notes" class="form-label"></label>
+        <textarea asp-for="Activity.Notes" class="form-control" rows="4"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Activity.Path" class="form-label"></label>
+        <input asp-for="Activity.Path" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Assigned To</label>
+        <select asp-for="SelectedAssignedEmployeeIds"
+                class="form-select"
+                asp-items="Model.EmployeeOptions"
+                multiple size="8">
+        </select>
+    </div>
+
+    <!-- ✅ Key Stakeholders (UNCHANGED) -->
+  
+<input id="stakeholderSearch"
+       class="form-control"
+       placeholder="Search stakeholder..." />
+
+<div id="stakeholderSuggestions"
+     class="list-group position-absolute w-100"
+     style="z-index:1000;">
+</div>
+
+<!-- ✅ MOVED BUTTON HERE -->
+<button type="button"
+        id="addStakeholderButton"
+        class="btn btn-outline-primary mt-2">
+    Add
+</button>
+
+<ul id="stakeholderList" class="list-group mt-3"></ul>
+
+<div id="stakeholderHiddenInputs"></div>
+
+
+    <!-- ✅ Tasks -->
+    <div class="mb-4">
+        <label class="form-label">Tasks</label>
+
+        <input id="taskInput" class="form-control" placeholder="Enter a task..." />
+
+        <button type="button" id="addTaskButton" class="btn btn-outline-primary mt-2">
+            Add
+        </button>
+
+        <ul id="taskList" class="list-group mt-3"></ul>
+
+        <div id="taskHiddenInputs"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+
+<script>
+
+const initialData = JSON.parse('@Html.Raw(stakeholderJson)');
+const initialTasks = JSON.parse('@Html.Raw(tasksJson)');
+const searchUrl = '@Url.Page("./Edit", "SearchEmployees")';
+
+let selected = initialData || [];
+let candidate = null;
+let tasks = initialTasks || [];
+
+/* ---------- STAKEHOLDERS (UNCHANGED) ---------- */
+
+const searchBox = document.getElementById("stakeholderSearch");
+const suggestions = document.getElementById("stakeholderSuggestions");
+
+searchBox.addEventListener("input", function () {
+
+    const term = this.value.trim();
+
+    if (term.length < 2) {
+        suggestions.innerHTML = "";
+        return;
+    }
+
+    const separator = searchUrl.includes("?") ? "&" : "?";
+    const url = `${searchUrl}${separator}term=${encodeURIComponent(term)}`;
+
+    fetch(url)
+        .then(r => r.json())
+        .then(data => {
+
+            suggestions.innerHTML = "";
+
+            data.forEach(d => {
+
+                const item = document.createElement("button");
+                item.className = "list-group-item list-group-item-action";
+                item.type = "button";
+                item.textContent = d.name;
+
+                item.onclick = () => {
+                    candidate = { id: d.id, name: d.name };
+                    searchBox.value = candidate.name;
+                    suggestions.innerHTML = "";
+                };
+
+                suggestions.appendChild(item);
+            });
+        });
+});
+
+function render() {
+    const list = document.getElementById("stakeholderList");
+    const hidden = document.getElementById("stakeholderHiddenInputs");
+
+    list.innerHTML = "";
+    hidden.innerHTML = "";
+
+    selected.forEach(p => {
+        const li = document.createElement("li");
+        li.className = "list-group-item d-flex justify-content-between align-items-center";
+
+        const span = document.createElement("span");
+        span.textContent = p.name;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "btn btn-sm btn-danger";
+        removeBtn.textContent = "Remove";
+
+        removeBtn.onclick = () => {
+            selected = selected.filter(x => x.id !== p.id);
+            render();
+        };
+
+        li.appendChild(span);
+        li.appendChild(removeBtn);
+        list.appendChild(li);
+
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "SelectedStakeholderIds";
+        input.value = p.id;
+
+        hidden.appendChild(input);
+    });
+}
+
+document.getElementById("addStakeholderButton").onclick = () => {
+    if (!candidate) return;
+    if (selected.some(x => x.id === candidate.id)) return;
+
+    selected.push(candidate);
+    candidate = null;
+    searchBox.value = "";
+    suggestions.innerHTML = "";
+
+    render();
+};
+
+/* ---------- TASKS ---------- */
+
+function renderTasks() {
+    const list = document.getElementById("taskList");
+    const hidden = document.getElementById("taskHiddenInputs");
+
+    list.innerHTML = "";
+    hidden.innerHTML = "";
+
+    tasks.forEach((t, index) => {
+
+        const li = document.createElement("li");
+        li.className = "list-group-item d-flex justify-content-between align-items-center";
+
+        const span = document.createElement("span");
+        span.textContent = t;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "btn btn-sm btn-danger";
+        removeBtn.textContent = "Remove";
+
+        removeBtn.onclick = () => {
+            tasks.splice(index, 1);
+            renderTasks();
+        };
+
+        li.appendChild(span);
+        li.appendChild(removeBtn);
+        list.appendChild(li);
+
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "TaskTexts";
+        input.value = t;
+
+        hidden.appendChild(input);
+    });
+}
+
+document.getElementById("addTaskButton").onclick = () => {
+    const value = document.getElementById("taskInput").value.trim();
+    if (!value) return;
+
+    tasks.push(value);
+    document.getElementById("taskInput").value = "";
+
+    renderTasks();
+};
+
+render();
+renderTasks();
+
+</script>
+}

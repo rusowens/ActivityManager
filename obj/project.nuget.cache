@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "r5rshXzYn18=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\RUSOWENS\\Documents\\ActivityManager\\ActivityManager\\ActivityManager.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\microsoft.entityframeworkcore\\8.0.11\\microsoft.entityframeworkcore.8.0.11.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\8.0.11\\microsoft.entityframeworkcore.abstractions.8.0.11.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\8.0.11\\microsoft.entityframeworkcore.analyzers.8.0.11.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\8.0.11\\microsoft.entityframeworkcore.relational.8.0.11.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\oracle.entityframeworkcore\\8.23.70\\oracle.entityframeworkcore.8.23.70.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\oracle.manageddataaccess.core\\23.7.0\\oracle.manageddataaccess.core.23.7.0.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\system.configuration.configurationmanager\\8.0.0\\system.configuration.configurationmanager.8.0.0.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\system.diagnostics.performancecounter\\8.0.0\\system.diagnostics.performancecounter.8.0.0.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\system.directoryservices.protocols\\8.0.0\\system.directoryservices.protocols.8.0.0.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\system.security.cryptography.pkcs\\8.0.0\\system.security.cryptography.pkcs.8.0.0.nupkg.sha512",
+    "C:\\Users\\RUSOWENS\\.nuget\\packages\\system.security.cryptography.protecteddata\\8.0.0\\system.security.cryptography.protecteddata.8.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

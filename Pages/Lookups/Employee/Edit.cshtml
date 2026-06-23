@@ -1,0 +1,26 @@
+@page "{id:int?}"
+@model ActivityManager.Pages.Lookups.Employee.EditModel
+@{
+    ViewData["Title"] = Model.Item.EmployeeId == 0 ? "Create Employee" : "Edit Employee";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="post">
+    <input asp-for="Item.EmployeeId" type="hidden" />
+    <div class="mb-3">
+        <label asp-for="Item.Name" class="form-label"></label>
+        <input asp-for="Item.Name" class="form-control" />
+        <span asp-validation-for="Item.Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.ManagerId" class="form-label">Manager</label>
+        <select asp-for="Item.ManagerId" class="form-select" asp-items="Model.EmployeeOptions"></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-page="./Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
