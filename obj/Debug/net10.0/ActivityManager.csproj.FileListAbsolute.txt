@@ -110,3 +110,4 @@ C:\Users\RUSOWENS\Documents\ActivityManager\ActivityManager\obj\Debug\net10.0\Ac
 C:\Users\RUSOWENS\Documents\ActivityManager\ActivityManager\obj\Debug\net10.0\ActivityManager.genruntimeconfig.cache
 C:\Users\RUSOWENS\Documents\ActivityManager\ActivityManager\obj\Debug\net10.0\ref\ActivityManager.dll
 C:\Users\RUSOWENS\Documents\ActivityManager\ActivityManager\bin\Debug\net10.0\ActivityManager.exe
+C:\Users\RUSOWENS\Documents\ActivityManager\ActivityManager\obj\Debug\net10.0\ActivityManager.sourcelink.json

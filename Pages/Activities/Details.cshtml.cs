@@ -15,7 +15,7 @@ public class DetailsModel : PageModel
         _context = context;
     }
 
-    public Activity Activity { get; set; } = new();
+    public Activity? Activity { get; set; }
     public string CategoryName { get; set; } = string.Empty;
     public string ProgressName { get; set; } = string.Empty;
     public string PriorityName { get; set; } = string.Empty;

@@ -4,48 +4,54 @@
     ViewData["Title"] = "Activity Details";
 }
 
-<h1>@Model.Activity.Title</h1>
+@if (Model.Activity is null)
+{
+    <div class="alert alert-warning">The requested activity could not be found.</div>
+}
+else
+{
+    <h1>@Model.Activity.Title</h1>
 
-<div class="row">
-    <div class="col-md-6">
-        <dl class="row">
-            <dt class="col-sm-4">ID</dt>
-            <dd class="col-sm-8">@Model.Activity.Id</dd>
-            <dt class="col-sm-4">Category</dt>
-            <dd class="col-sm-8">@Model.CategoryName</dd>
-            <dt class="col-sm-4">Progress</dt>
-            <dd class="col-sm-8">@Model.ProgressName</dd>
-            <dt class="col-sm-4">Priority</dt>
-            <dd class="col-sm-8">@Model.PriorityName</dd>
-            <dt class="col-sm-4">Item Type</dt>
-            <dd class="col-sm-8">@Model.ItemTypeName</dd>
-            <dt class="col-sm-4">IMO Area</dt>
-            <dd class="col-sm-8">@Model.ImoAreaName</dd>
-            <dt class="col-sm-4">IMO Contact</dt>
-            <dd class="col-sm-8">@Model.ImoContactName</dd>
-        </dl>
+    <div class="row">
+        <div class="col-md-6">
+            <dl class="row">
+                <dt class="col-sm-4">ID</dt>
+                <dd class="col-sm-8">@Model.Activity.Id</dd>
+                <dt class="col-sm-4">Category</dt>
+                <dd class="col-sm-8">@Model.CategoryName</dd>
+                <dt class="col-sm-4">Progress</dt>
+                <dd class="col-sm-8">@Model.ProgressName</dd>
+                <dt class="col-sm-4">Priority</dt>
+                <dd class="col-sm-8">@Model.PriorityName</dd>
+                <dt class="col-sm-4">Item Type</dt>
+                <dd class="col-sm-8">@Model.ItemTypeName</dd>
+                <dt class="col-sm-4">IMO Area</dt>
+                <dd class="col-sm-8">@Model.ImoAreaName</dd>
+                <dt class="col-sm-4">IMO Contact</dt>
+                <dd class="col-sm-8">@Model.ImoContactName</dd>
+            </dl>
+        </div>
+        <div class="col-md-6">
+            <dl class="row">
+                <dt class="col-sm-4">Start Date</dt>
+                <dd class="col-sm-8">@(Model.Activity.StartDate?.ToShortDateString())</dd>
+                <dt class="col-sm-4">Due Date</dt>
+                <dd class="col-sm-8">@(Model.Activity.DueDate?.ToShortDateString())</dd>
+                <dt class="col-sm-4">Path</dt>
+                <dd class="col-sm-8">@Model.Activity.Path</dd>
+            </dl>
+        </div>
     </div>
-    <div class="col-md-6">
-        <dl class="row">
-            <dt class="col-sm-4">Start Date</dt>
-            <dd class="col-sm-8">@(Model.Activity.StartDate?.ToShortDateString())</dd>
-            <dt class="col-sm-4">Due Date</dt>
-            <dd class="col-sm-8">@(Model.Activity.DueDate?.ToShortDateString())</dd>
-            <dt class="col-sm-4">Path</dt>
-            <dd class="col-sm-8">@Model.Activity.Path</dd>
-        </dl>
+
+    <div class="mb-3">
+        <h4>Description</h4>
+        <p>@Model.Activity.Description</p>
     </div>
-</div>
 
-<div class="mb-3">
-    <h4>Description</h4>
-    <p>@Model.Activity.Description</p>
-</div>
-
-<div class="mb-3">
-    <h4>Notes</h4>
-    <p>@Model.Activity.Notes</p>
-</div>
+    <div class="mb-3">
+        <h4>Notes</h4>
+        <p>@Model.Activity.Notes</p>
+    </div>
 
 <div class="mb-3">
     <h4>Tasks</h4>
@@ -90,3 +96,4 @@
     <a class="btn btn-primary" asp-page="./Edit" asp-route-id="@Model.Activity.Id">Edit</a>
     <a class="btn btn-secondary" asp-page="./Index">Back to List</a>
 </div>
+}

@@ -24,63 +24,72 @@
 <h1>@ViewData["Title"]</h1>
 
 <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <input asp-for="Activity.Id" type="hidden" />
 
     <div class="mb-3">
         <label asp-for="Activity.Title" class="form-label"></label>
-        <input asp-for="Activity.Title" class="form-control" />
+        <input asp-for="Activity.Title" class="form-control" required />
+        <span asp-validation-for="Activity.Title" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Activity.Description" class="form-label"></label>
-        <textarea asp-for="Activity.Description" class="form-control" rows="4"></textarea>
+        <textarea asp-for="Activity.Description" class="form-control" rows="4" required></textarea>
+        <span asp-validation-for="Activity.Description" class="text-danger"></span>
     </div>
 
     <div class="row">
         <div class="col-md-6 mb-3">
             <label for="Activity_CategoryId" class="form-label">Category</label>
-            <select asp-for="Activity.CategoryId" class="form-select" asp-items="Model.CategoryOptions">
+            <select asp-for="Activity.CategoryId" class="form-select" asp-items="Model.CategoryOptions" required>
                 <option value="">-- Select Category --</option>
             </select>
+            <span asp-validation-for="Activity.CategoryId" class="text-danger"></span>
         </div>
 
         <div class="col-md-6 mb-3">
             <label asp-for="Activity.ProgressId" class="form-label">Progress</label>
-            <select asp-for="Activity.ProgressId" class="form-select" asp-items="Model.ProgressOptions">
+            <select asp-for="Activity.ProgressId" class="form-select" asp-items="Model.ProgressOptions" required>
                 <option value="">-- Select Progress --</option>
             </select>
+            <span asp-validation-for="Activity.ProgressId" class="text-danger"></span>
         </div>
     </div>
 
     <div class="row">
         <div class="col-md-6 mb-3">
             <label asp-for="Activity.PriorityId" class="form-label">Priority</label>
-            <select asp-for="Activity.PriorityId" class="form-select" asp-items="Model.PriorityOptions">
+            <select asp-for="Activity.PriorityId" class="form-select" asp-items="Model.PriorityOptions" required>
                 <option value="">-- Select Priority --</option>
             </select>
+            <span asp-validation-for="Activity.PriorityId" class="text-danger"></span>
         </div>
 
         <div class="col-md-6 mb-3">
             <label asp-for="Activity.ItemType" class="form-label"></label>
-            <select asp-for="Activity.ItemType" class="form-select" asp-items="Model.ItemTypeOptions">
+            <select asp-for="Activity.ItemType" class="form-select" asp-items="Model.ItemTypeOptions" required>
                 <option value="">-- Select Item Type --</option>
             </select>
+            <span asp-validation-for="Activity.ItemType" class="text-danger"></span>
         </div>
     </div>
 
     <div class="row">
         <div class="col-md-6 mb-3">
             <label asp-for="Activity.ImoArea" class="form-label"></label>
-            <select asp-for="Activity.ImoArea" class="form-select" asp-items="Model.ImoAreaOptions">
+            <select asp-for="Activity.ImoArea" class="form-select" asp-items="Model.ImoAreaOptions" required>
                 <option value="">-- Select IMO Area --</option>
             </select>
+            <span asp-validation-for="Activity.ImoArea" class="text-danger"></span>
         </div>
 
         <div class="col-md-6 mb-3">
             <label asp-for="Activity.ImoContact" class="form-label"></label>
-            <select asp-for="Activity.ImoContact" class="form-select" asp-items="Model.EmployeeOptions">
+            <select asp-for="Activity.ImoContact" class="form-select" asp-items="Model.EmployeeOptions" required>
                 <option value="">-- Select IMO Contact --</option>
             </select>
+            <span asp-validation-for="Activity.ImoContact" class="text-danger"></span>
         </div>
     </div>
 
@@ -93,6 +102,7 @@
         <div class="col-md-6 mb-3">
             <label asp-for="Activity.DueDate" class="form-label">Due Date</label>
             <input asp-for="Activity.DueDate" type="date" class="form-control" />
+            <span asp-validation-for="Activity.DueDate" class="text-danger"></span>
         </div>
     </div>
 
